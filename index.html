@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choice Your Answer</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #74b9ff, #a29bfe);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+.container {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  width: 340px;
+  border: 5px solid;
+  border-image: linear-gradient(90deg, red, orange, yellow, green, blue, indigo, violet) 1;
+  animation: borderRotate 5s linear infinite;
+}
+
+@keyframes borderRotate {
+  0% {
+    border-image: linear-gradient(90deg, red, orange, yellow, green, blue, indigo, violet) 1;
+  }
+  100% {
+    border-image: linear-gradient(450deg, red, orange, yellow, green, blue, indigo, violet) 1;
+  }
+}
+  h2 {
+    text-align: center;
+    color: #2d3436;
+    margin-bottom: 10px;
+  }
+  p {
+    text-align: center;
+    font-size: 14px;
+    color: #636e72;
+    margin-bottom: 20px;
+  }
+  .question {
+    font-weight: bold;
+    font-size: 22px;
+    text-align: center;
+    color: deepskyblue;
+    margin-bottom: 15px;
+    margin-top: 0px;
+  }
+  label {
+    display: block;
+    background: #f1f2f6;
+    padding: 8px;
+    border-radius: 8px;
+    margin: 6px 0;
+    cursor: pointer;
+    transition: background 0.3s;
+    font-weight: normal;
+  }
+  label:hover {
+    background: #dfe6e9;
+    
+  }
+  input[type="radio"] {
+    margin-right: 8px;
+  }
+  button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px;
+    border: none;
+    background: #0984e3;
+    color: white;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  button:hover {
+    background: #0652dd;
+  }
+  .video-label {
+    display: none;
+    margin-top: 15px;
+    font-weight: bold;
+    text-align: center;
+    color: #2d3436;
+  }
+  video {
+    display: none;
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Question ni Nathaniel</h2>
+  <p>Choose wisely and honest for <strong>Nathaniel<strong>.</p>
+  
+  <form id="quizForm">
+    <div class="question">Do you still love me? 🌹</div>
+
+    <label><input type="radio" name="choice" value="1"> Sorry but I'm taken</label>
+    <label><input type="radio" name="choice" value="2"> Yes</label>
+
+    <button type="button" onclick="showVideo()">Submit</button>
+  </form>
+
+  <div class="video-label" id="videoLabel">Thank You 🫶</div>
+
+  <video id="video1" controls>
+    <source src="what if bumalik.mp4" type="video/mp4">
+  </video>
+
+  <video id="video2" controls>
+    <source src="anditoako.mp4" type="video/mp4">
+  </video>
+</div>
+
+<script>
+function showVideo() {
+  const choice = document.querySelector('input[name="choice"]:checked');
+  const label = document.getElementById('videoLabel');
+  const video1 = document.getElementById('video1');
+  const video2 = document.getElementById('video2');
+
+  if (!choice) {
+    alert("Please select a choice first.");
+    return;
+  }
+
+  label.style.display = "block";
+  video1.style.display = "none";
+  video2.style.display = "none";
+
+  // Stop both videos before playing the new one
+  video1.pause();
+  video2.pause();
+  video1.currentTime = 0;
+  video2.currentTime = 0;
+  video1.muted = true;
+  video2.muted = true;
+
+  if (choice.value === "1") {
+    video1.style.display = "block";
+    video1.muted = false;
+    video1.play();
+  } else if (choice.value === "2") {
+    video2.style.display = "block";
+    video2.muted = false;
+    video2.play();
+  }
+}
+</script>
+
+</body>
+</html>
